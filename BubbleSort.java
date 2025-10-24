@@ -1,0 +1,37 @@
+//Program Name: BubbleSort.java
+//Author: William Perez
+//Description: This program creates a sorting algorithm visualizer app -
+//to visualize the speed and behavior of BubbleSort, InsertionSort, QuickSort and SelectionSort
+
+import javax.swing.*;
+import java.util.*;
+
+public class BubbleSort extends JPanel {
+    boolean swapped = true;
+    
+    public void executeBubbleSort(ArrayList<Integer> nums, Draw draw, App app) throws InterruptedException {
+    	
+        // Start BubbleSort
+        while (swapped) {
+        	
+            swapped = false;
+            for (int i = 0; i < nums.size() - 1; i++) {
+                if (nums.get(i) > nums.get(i+1)) {
+                	
+                    Collections.swap(nums, i, i+1);
+                    swapped = true;
+
+                    Thread.sleep(10);
+                    draw.removeAll();
+                    draw.updateArray(nums);
+                    draw.revalidate();
+                    draw.paintImmediately(0,30,870,532);;
+                }
+            }
+        }
+        
+        swapped = true;
+        app.needReset = true;
+        
+    }
+}
